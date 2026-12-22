@@ -1,2 +1,6 @@
 generated-images.zip
 .workbuddy/
+node_modules/
+dist/
+.env.local
+.DS_Store
