@@ -1,4 +1,5 @@
 generated-images.zip
+*.zip
 .workbuddy/
 node_modules/
 dist/
