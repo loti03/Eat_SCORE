@@ -1,64 +1,88 @@
 <template>
   <AdminLayout>
-    <div class="head-row">
-      <h2 class="page-title">档口维护</h2>
-      <button class="btn-soft" @click="openCreate">+ 发布新档口</button>
-    </div>
-    <p class="tip">档口管理员仅可维护自家档口；发布新档口者自动成为该档口管理员。超级管理员可管理全部并指定管理员。</p>
-
-    <div v-if="loading" class="loading-state">正在加载…</div>
-    <div v-else class="table-card card">
-      <table>
-        <thead>
-          <tr><th>封面</th><th>档口名称</th><th>位置</th><th>平均分</th><th>人气</th><th>管理员</th><th>操作</th></tr>
-        </thead>
-        <tbody>
-          <tr v-for="s in visibleStalls" :key="s.id">
-            <td><div class="thumb"><img :src="assetUrl(s.coverImage)" :alt="s.name"></div></td>
-            <td><b>{{ s.name }}</b></td>
-            <td><span class="floor-tag">{{ s.location }}</span></td>
-            <td>{{ ratingText(s.avgRating) }}</td>
-            <td>{{ hotText(s.hotValue) }}</td>
-            <td>{{ adminName(s.adminId) }}</td>
-            <td>
-              <button class="op" @click="openEdit(s)">编辑</button>
-              <router-link v-if="userStore.isSuperAdmin" to="/admin/admins" class="op">指定管理员</router-link>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- 新增 / 编辑弹窗 -->
-    <div v-if="showModal" class="modal-mask" @click.self="showModal = false">
-      <div class="modal card">
-        <div class="modal-head"><h3>{{ editing ? '编辑档口' : '发布新档口' }}</h3><button class="btn-ghost" @click="showModal = false">✕</button></div>
-        <div class="field"><label>档口名称</label><input v-model="form.name" class="gentle-input" placeholder="如：川湘热菜档"></div>
-        <div class="field"><label>楼层 / 位置</label>
-          <select v-model="form.location" class="gentle-input"><option>一楼</option><option>二楼</option><option>三楼</option></select>
+    <div class="admin-view">
+      <!-- 统一页面标题区 -->
+      <div class="admin-page-head">
+        <div>
+          <h2>档口维护</h2>
+          <p class="admin-subtitle">档口管理员仅可维护自家档口；发布新档口者自动成为该档口管理员</p>
         </div>
-        <div class="field"><label>简介</label><textarea v-model="form.description" class="gentle-input" placeholder="一句话介绍档口特色与主打菜"></textarea></div>
-        <div class="field"><label>封面图</label>
-          <div class="cover-picker">
-            <button v-for="c in covers" :key="c" type="button" class="cover-opt" :class="{ active: form.coverImage === c }" @click="form.coverImage = c">
-              <img :src="assetUrl(c)" :alt="c">
-            </button>
-          </div>
-        </div>
-        <div class="modal-actions">
-          <button class="btn-ghost" @click="showModal = false">取消</button>
-          <button class="btn-soft" :disabled="saving" @click="save">{{ saving ? '保存中…' : '保存' }}</button>
+        <div class="admin-head-actions">
+          <button class="admin-btn admin-btn-primary" @click="openCreate">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            发布新档口
+          </button>
         </div>
       </div>
+
+      <div v-if="loading" class="admin-panel">
+        <div class="admin-state"><span class="state-icon">◌</span><span>正在加载档口数据…</span></div>
+      </div>
+      <div v-else-if="error" class="admin-panel">
+        <div class="admin-state error"><span class="state-icon">!</span><span>档口数据加载失败</span><span class="state-sub">{{ error }}</span></div>
+      </div>
+      <div v-else class="admin-panel admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr><th>封面</th><th>档口名称</th><th>位置</th><th>平均分</th><th>人气</th><th>管理员</th><th>操作</th></tr>
+          </thead>
+          <tbody>
+            <tr v-if="!visibleStalls.length">
+              <td colspan="7"><div class="admin-state"><span class="state-icon">◇</span><span>暂无可维护的档口</span></div></td>
+            </tr>
+            <tr v-for="s in visibleStalls" :key="s.id">
+              <td><div class="admin-thumb"><img :src="assetUrl(s.coverImage)" :alt="s.name"></div></td>
+              <td><strong>{{ s.name }}</strong></td>
+              <td><span class="floor-tag">{{ s.location }}</span></td>
+              <td>{{ ratingText(s.avgRating) }}</td>
+              <td>{{ hotText(s.hotValue) }}</td>
+              <td>{{ adminName(s.adminId) }}</td>
+              <td>
+                <button class="admin-op" @click="openEdit(s)">编辑</button>
+                <router-link v-if="userStore.isSuperAdmin" to="/admin/admins" class="admin-op">指定管理员</router-link>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 新增 / 编辑弹窗 -->
+      <transition name="modal-pop">
+        <div v-if="showModal" class="admin-modal-mask" @click.self="showModal = false">
+          <div class="admin-modal">
+            <div class="admin-modal-head">
+              <h3>{{ editing ? '编辑档口' : '发布新档口' }}</h3>
+              <button class="admin-modal-close" @click="showModal = false" aria-label="关闭">✕</button>
+            </div>
+            <div class="admin-field"><label>档口名称</label><input v-model="form.name" class="admin-input" placeholder="如：川湘热菜档"></div>
+            <div class="admin-field"><label>楼层 / 位置</label>
+              <select v-model="form.location" class="admin-select"><option>一楼</option><option>二楼</option><option>三楼</option></select>
+            </div>
+            <div class="admin-field"><label>简介</label><textarea v-model="form.description" class="admin-input" placeholder="一句话介绍档口特色与主打菜"></textarea></div>
+            <div class="admin-field"><label>封面图</label>
+              <div class="cover-picker">
+                <button v-for="c in covers" :key="c" type="button" class="cover-opt" :class="{ active: form.coverImage === c }" @click="form.coverImage = c">
+                  <img :src="assetUrl(c)" :alt="c">
+                </button>
+              </div>
+            </div>
+            <div class="admin-modal-actions">
+              <button class="admin-btn admin-btn-secondary" @click="showModal = false">取消</button>
+              <button class="admin-btn admin-btn-primary" :disabled="saving" @click="save">{{ saving ? '保存中…' : '保存' }}</button>
+            </div>
+          </div>
+        </div>
+      </transition>
     </div>
   </AdminLayout>
 </template>
 
 <script setup>
 /**
- * A2 档口维护：
- * - 超管可见全部档口，档口管理员只看自家（前端过滤 + 后端真校验）
+ * A2 档口维护（UI 精修版）：
+ * - 超管可见全部档口，档口管理员只看自家（前端过滤 + 后端真校验，逻辑未改动）
  * - 支持发布新档口（自动成为其管理员）与编辑自家档口信息
+ * - 统一引用 admin-* 基础组件类与 --admin-* Token
  */
 import { ref, computed, onMounted } from 'vue'
 import AdminLayout from '../../components/AdminLayout.vue'
@@ -71,6 +95,7 @@ const userStore = useUserStore()
 const stalls = ref([])
 const users = ref([])
 const loading = ref(true)
+const error = ref('')
 const showModal = ref(false)
 const editing = ref(null)
 const saving = ref(false)
@@ -84,10 +109,12 @@ const adminName = id => users.value.find(u => u.id === id)?.nickname || '—'
 
 async function load() {
   loading.value = true
+  error.value = ''
   try {
     stalls.value = await apiGetStalls('')
     if (userStore.isSuperAdmin) users.value = await apiGetUsers()
-  } finally { loading.value = false }
+  } catch (e) { error.value = e.message || '请稍后重试' }
+  finally { loading.value = false }
 }
 function openCreate() {
   editing.value = null
@@ -114,27 +141,23 @@ onMounted(load)
 </script>
 
 <style scoped>
-.head-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-.head-row .btn-soft { height: 40px; font-size: 14px; }
-.page-title { margin-bottom: 0; }
-.tip { font-size: 12px; color: var(--color-ink-35); margin-bottom: 20px; }
-.table-card { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-th { text-align: left; padding: 14px 18px; color: var(--color-ink-35); font-weight: 400; border-bottom: 1px solid var(--color-border); white-space: nowrap; }
-td { padding: 12px 18px; border-bottom: 1px solid var(--color-border); vertical-align: middle; }
-tr:last-child td { border-bottom: none; }
-.thumb { width: 52px; height: 52px; border-radius: 10px; background: var(--color-sand); overflow: hidden; }
-.op { background: none; border: none; color: var(--color-ink-70); font-size: 13px; margin-right: 12px; padding: 4px 0; }
-.op:hover { color: var(--color-ink); }
-
-.modal-mask { position: fixed; inset: 0; background: rgba(61,74,92,0.28); display: flex; align-items: center; justify-content: center; z-index: 500; padding: 20px; }
-.modal { width: 100%; max-width: 500px; padding: 28px; max-height: 90vh; overflow-y: auto; }
-.modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
-.modal-head h3 { font-size: 20px; font-weight: 500; }
-.field { margin-bottom: 16px; }
-.field label { display: block; font-size: 13px; color: var(--color-ink-70); margin-bottom: 8px; }
-.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.admin-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; }
+.floor-tag {
+  font-size: var(--admin-fs-caption);
+  color: var(--admin-accent-deep);
+  background: var(--admin-accent-soft);
+  padding: 3px 10px;
+  border-radius: var(--admin-radius-pill);
+  white-space: nowrap;
+}
 .cover-picker { display: flex; gap: 10px; flex-wrap: wrap; }
-.cover-opt { width: 64px; height: 48px; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: var(--color-sand); }
-.cover-opt.active { border-color: var(--color-blush); }
+.cover-opt {
+  width: 64px; height: 48px; padding: 0;
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius-control);
+  overflow: hidden; background: var(--color-sand);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+.cover-opt:hover { border-color: var(--admin-accent); }
+.cover-opt.active { border-color: var(--admin-accent); box-shadow: 0 0 0 2px var(--admin-accent-soft); }
 </style>
