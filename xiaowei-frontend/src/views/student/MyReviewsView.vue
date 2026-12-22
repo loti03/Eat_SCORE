@@ -32,11 +32,7 @@
 </template>
 
 <script setup>
-/**
- * P4 我的点评管理：
- * - 展示当前登录用户发表的全部点评（含对应菜品缩略图）
- * - 仅作者本人可删除自己的点评（后端也会二次校验）
- */
+
 import { ref, watch } from 'vue'
 import StudentLayout from '../../components/StudentLayout.vue'
 import RatingStars from '../../components/RatingStars.vue'

@@ -6,7 +6,7 @@
 
       <div v-if="loading" class="loading-state">正在分析时段…</div>
       <template v-else>
-        <!-- 结论卡片 -->
+
         <div class="conclusion-grid">
           <div class="conclusion card sage-bg">
             <div class="tag">推荐 · 人少时段</div>
@@ -20,7 +20,6 @@
           </div>
         </div>
 
-        <!-- 时段柱状图 -->
         <div class="chart-card card">
           <div class="chart-head">
             <h4>各时段点评量分布（6:00 – 22:00）</h4>
@@ -44,11 +43,7 @@
 </template>
 
 <script setup>
-/**
- * P7 避高峰预报（C01 创新功能）：
- * - 数据来自 /api/analytics/peak-hours（按点评 create_time 的小时分布）
- * - 取 6:00–22:00 营业时段，低于平均点评量的时段标为「人少时段」（鼠尾草绿），最高为「高峰时段」
- */
+
 import { ref, computed, onMounted } from 'vue'
 import StudentLayout from '../../components/StudentLayout.vue'
 import { apiGetPeakHours } from '../../api'
@@ -64,7 +59,6 @@ const avgCount = computed(() => {
 const barHeight = count => `${Math.max(4, (count / maxCount.value) * 100)}%`
 const isQuiet = h => h.reviewCount <= avgCount.value && h.reviewCount > 0
 
-// 连续的人少时段（有点评且低于均值）合并成区间文案
 const quietText = computed(() => {
   const qs = hours.value.filter(isQuiet).map(h => h.hour)
   if (!qs.length) return '13:00 – 16:00'

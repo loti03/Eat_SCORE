@@ -1,38 +1,29 @@
-/* ============================================================
-   校味 · 设计系统 Token
-   严格依据《乙-前端与交互.md》与《校味-网页端效果图.html》
-   风格：简洁 · 高级 · ins / 苹果 / 韩风极简
-   ============================================================ */
 :root {
-  /* === 配色 === */
-  --color-canvas: #FAF9F7;        /* 页面画布：暖白，不用纯白 */
-  --color-card: #FFFFFF;          /* 卡片 */
-  --color-ink: #3D4A5C;           /* 主文字：石板蓝，不用纯黑 */
-  --color-ink-70: rgba(61,74,92,0.70); /* 次级文字 */
-  --color-ink-35: rgba(61,74,92,0.35); /* 占位符 / 弱化信息 */
-  --color-blush: #D4A5A5;         /* 藕粉强调：标签/点缀 */
-  --color-sage: #A8C5B8;          /* 鼠尾草绿：成功状态 */
-  --color-sand: #E8D4B8;          /* 米沙：图片衬底/暖色区块 */
-  --color-olive: #B9B08A;         /* 橄榄：边框/次级标记 */
-  --color-border: rgba(61,74,92,0.10); /* 1px 极细边框 */
-  --color-focus: #0071E3;         /* 焦点蓝：仅交互焦点 */
-  --color-star: #D9B26A;          /* 星级：低饱和暖金 */
 
-  /* === 阴影 === */
+  --color-canvas: #FAF9F7;
+  --color-card: #FFFFFF;
+  --color-ink: #3D4A5C;
+  --color-ink-70: rgba(61,74,92,0.70);
+  --color-ink-35: rgba(61,74,92,0.35);
+  --color-blush: #D4A5A5;
+  --color-sage: #A8C5B8;
+  --color-sand: #E8D4B8;
+  --color-olive: #B9B08A;
+  --color-border: rgba(61,74,92,0.10);
+  --color-focus: #0071E3;
+  --color-star: #D9B26A;
+
   --shadow-card: 0 2px 8px rgba(61,74,92,0.04);
   --shadow-card-hover: 0 6px 20px rgba(61,74,92,0.07);
 
-  /* === 字体 === */
   --font: 'PingFang SC', 'Apple SD Gothic Neo', 'Hiragino Sans GB', system-ui, sans-serif;
 
-  /* === 圆角 === */
   --radius-card: 24px;
   --radius-img: 20px;
   --radius-btn: 16px;
   --radius-input: 16px;
   --radius-chip: 999px;
 
-  /* === 间距基准 8px === */
   --sp-1: 8px;
   --sp-2: 16px;
   --sp-3: 24px;
@@ -41,70 +32,54 @@
   --sp-8: 64px;
   --sp-12: 96px;
 
-  /* ============================================================
-     管理后台专用 Token（--admin-*）
-     复用上方品牌色，补充后台所需的层次、密度与秩序规范。
-     学生端不受影响；管理端四页与布局组件只引用本段变量。
-     ============================================================ */
+  --admin-bg: #FAF9F7;
+  --admin-surface: #FFFFFF;
+  --admin-surface-subtle: #F7F6F3;
+  --admin-border: rgba(61,74,92,0.10);
+  --admin-divider: rgba(61,74,92,0.07);
 
-  /* === 表面与分割 === */
-  --admin-bg: #FAF9F7;                       /* 页面背景：暖白画布 */
-  --admin-surface: #FFFFFF;                  /* 卡片 / 面板背景 */
-  --admin-surface-subtle: #F7F6F3;           /* 次级底：表头、 hover 行、浅区块 */
-  --admin-border: rgba(61,74,92,0.10);       /* 边框色 */
-  --admin-divider: rgba(61,74,92,0.07);      /* 分割线：比边框更淡，用于行间 */
+  --admin-ink: #3D4A5C;
+  --admin-ink-2: rgba(61,74,92,0.70);
+  --admin-ink-3: rgba(61,74,92,0.42);
 
-  /* === 文字层级 === */
-  --admin-ink: #3D4A5C;                      /* 主文字 */
-  --admin-ink-2: rgba(61,74,92,0.70);        /* 次级文字 */
-  --admin-ink-3: rgba(61,74,92,0.42);        /* 辅助 / 表头 / 占位 */
+  --admin-accent: #7DA492;
+  --admin-accent-deep: #6C937F;
+  --admin-accent-soft: rgba(168,197,184,0.20);
+  --admin-accent-tint: rgba(168,197,184,0.10);
+  --admin-warn: #C68C86;
 
-  /* === 主题绿（低饱和，统一后台强调色）=== */
-  --admin-accent: #7DA492;                   /* 主题绿：选中态、重点数字、主按钮 */
-  --admin-accent-deep: #6C937F;              /* 主题绿加深：hover / 激活 */
-  --admin-accent-soft: rgba(168,197,184,0.20); /* 选中背景、浅绿填充 */
-  --admin-accent-tint: rgba(168,197,184,0.10); /* 更浅的绿底 */
-  --admin-warn: #C68C86;                     /* 警示色：低饱和砖粉，用于下架/危险操作 */
+  --admin-radius-panel: 16px;
+  --admin-radius-control: 10px;
+  --admin-radius-thumb: 10px;
+  --admin-radius-pill: 999px;
+  --admin-radius-bar: 5px;
+  --admin-radius-tip: 6px;
+  --admin-radius-indicator: 2px;
 
-  /* === 圆角（克制，后台比前台更收敛）=== */
-  --admin-radius-panel: 16px;                /* 面板 */
-  --admin-radius-control: 10px;              /* 输入框 / 下拉 / 按钮 */
-  --admin-radius-thumb: 10px;                /* 缩略图 */
-  --admin-radius-pill: 999px;                /* 胶囊标签 */
-  --admin-radius-bar: 5px;                   /* 柱状图柱顶 */
-  --admin-radius-tip: 6px;                   /* 数据提示 */
-  --admin-radius-indicator: 2px;             /* 选中指示条 */
-
-  /* === 主题色上的文字 === */
   --admin-on-accent: #FFFFFF;
 
-  /* === 阴影（极淡，不堆叠）=== */
   --admin-shadow: 0 1px 2px rgba(61,74,92,0.03);
   --admin-shadow-hover: 0 4px 14px rgba(61,74,92,0.06);
   --admin-shadow-modal: 0 12px 40px rgba(61,74,92,0.12);
 
-  /* === 字号体系 === */
-  --admin-fs-stat: 32px;                     /* 统计数字 */
-  --admin-fs-title: 22px;                    /* 页面主标题 */
-  --admin-fs-section: 15px;                  /* 区块标题 / 弹窗标题 */
-  --admin-fs-body: 13px;                     /* 表格 / 表单正文 */
-  --admin-fs-caption: 11px;                  /* 辅助说明 / 表头 */
+  --admin-fs-stat: 32px;
+  --admin-fs-title: 22px;
+  --admin-fs-section: 15px;
+  --admin-fs-body: 13px;
+  --admin-fs-caption: 11px;
 
-  /* === 字重体系（沿用 300/400/500）=== */
   --admin-fw-light: 300;
   --admin-fw-regular: 400;
   --admin-fw-medium: 500;
 
-  /* === 页面间距体系 === */
-  --admin-page-pad-x: 40px;                  /* 主内容左右边距 */
-  --admin-page-pad-top: 28px;                /* 主内容上边距 */
-  --admin-block-gap: 24px;                   /* 区块之间垂直间距 */
-  --admin-title-gap: 20px;                   /* 标题区与内容间距 */
+  --admin-page-pad-x: 40px;
+  --admin-page-pad-top: 28px;
+  --admin-block-gap: 24px;
+  --admin-title-gap: 20px;
 
-  /* === 组件高度体系 === */
-  --admin-sidebar-w: 228px;                  /* 左侧栏宽度 */
-  --admin-topbar-h: 60px;                    /* 顶部用户信息区高度 */
-  --admin-control-h: 36px;                   /* 输入框 / 下拉 / 小按钮统一高度 */
-  --admin-row-h: 54px;                       /* 表格行最小高度 */
-  --admin-icon: 18px;                        /* 统一线性图标尺寸 */
+  --admin-sidebar-w: 228px;
+  --admin-topbar-h: 60px;
+  --admin-control-h: 36px;
+  --admin-row-h: 54px;
+  --admin-icon: 18px;
 }

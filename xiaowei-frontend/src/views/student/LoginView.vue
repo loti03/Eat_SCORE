@@ -35,7 +35,6 @@
           <button type="submit" class="btn-soft block" :disabled="submitting">{{ submitting ? '请稍候…' : (mode === 'login' ? '登录' : '注册并登录') }}</button>
         </form>
 
-        <!-- 演示账号快捷填入：方便答辩演示三角色权限差异 -->
         <div class="demo-accounts">
           <div class="demo-title">演示账号（密码均为 123456）</div>
           <div class="demo-list">
@@ -50,12 +49,7 @@
 </template>
 
 <script setup>
-/**
- * P5 登录 / 注册：
- * - 注册角色固定普通学生，界面不出现管理员选项（任务书底线）
- * - 登录后按 redirect 回到原页面；管理角色可在顶部进入管理后台
- * - 提供演示账号快捷填入，便于答辩演示三角色权限
- */
+
 import { ref, reactive, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import StudentLayout from '../../components/StudentLayout.vue'

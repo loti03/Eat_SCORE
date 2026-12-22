@@ -1,7 +1,7 @@
 <template>
   <AdminLayout>
     <div class="admin-view">
-      <!-- 统一页面标题区 -->
+
       <div class="admin-page-head">
         <div>
           <h2>菜品维护</h2>
@@ -15,7 +15,6 @@
         </div>
       </div>
 
-      <!-- 筛选：按档口、按上架状态 -->
       <div class="filters">
         <select v-model="filterStall" class="admin-select sel">
           <option value="">全部档口</option>
@@ -60,7 +59,6 @@
         </table>
       </div>
 
-      <!-- 新增 / 编辑弹窗：Teleport 到 body，保证遮罩全屏、弹窗屏幕正中 -->
       <Teleport to="body">
       <transition name="modal-pop">
         <div v-if="showModal" class="admin-modal-mask" @click.self="showModal = false">
@@ -98,12 +96,7 @@
 </template>
 
 <script setup>
-/**
- * A3 菜品维护（UI 精修版）：
- * - 按档口与上架状态筛选；支持新增、编辑、上架/下架（业务逻辑未改动）
- * - 后端校验管理员只能操作自家档口菜品，前端仅按可见档口过滤
- * - 统一引用 admin-* 基础组件类与 --admin-* Token
- */
+
 import { ref, computed, onMounted } from 'vue'
 import AdminLayout from '../../components/AdminLayout.vue'
 import { apiGetStalls, apiGetDishes, apiCreateDish, apiUpdateDish, apiUpdateDishStatus } from '../../api'
@@ -123,7 +116,6 @@ const editing = ref(null)
 const saving = ref(false)
 const form = ref({ name: '', stallId: '', price: 0, image: '', description: '' })
 
-// 30 张本地菜品图选项
 const dishNames = ['麻辣香锅','水煮肉片','辣子鸡','干煸四季豆','剁椒鱼头','红烧肉盖饭','扬州炒饭','石锅拌饭','煲仔饭','咖喱牛肉饭','兰州牛肉面','炸酱面','刀削面','干炒牛河','螺蛳粉','小笼包','煎饼果子','肉夹馍','章鱼小丸子','炸鸡排','番茄蛋汤','冬瓜排骨汤','皮蛋瘦肉粥','韭菜水饺','银耳莲子羹','珍珠奶茶','杨枝甘露','红豆双皮奶','草莓圣代','抹茶蛋糕']
 const imageOptions = dishNames.map((n, i) => ({
   label: `${String(i + 1).padStart(2, '0')}${n}`,

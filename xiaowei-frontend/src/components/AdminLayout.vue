@@ -1,6 +1,6 @@
 <template>
   <div class="admin-shell">
-    <!-- 左侧固定侧边栏：白底 + 1px 右边框，不做深色 -->
+
     <aside class="sidebar">
       <router-link to="/admin/overview" class="logo">
         <span class="logo-mark">校味</span><span class="dot">·</span><span class="logo-sub">管理后台</span>
@@ -32,7 +32,6 @@
       </div>
     </aside>
 
-    <!-- 右侧内容区 -->
     <div class="admin-main">
       <div class="admin-top">
         <span class="crumb">首页 <span class="sep">/</span> <b>{{ route.meta.title }}</b></span>
@@ -48,13 +47,7 @@
 </template>
 
 <script setup>
-/**
- * 管理端全局框架（UI 精修版）：
- * - 桌面左侧栏 228px，四项导航；「指定管理员」仅超级管理员可见（权限逻辑未改动）
- * - 统一图标尺寸与线性风格、低饱和主题绿选中态、清晰的三层用户信息区
- * - 主内容区左右边距由 --admin-page-pad-x 统一控制
- * - 移动端侧边栏转为顶部横向导航，保证 375px 下可用
- */
+
 import { useRoute, useRouter } from 'vue-router'
 import { useUserStore } from '../store/user'
 import { showToast } from '../utils/toast'
@@ -63,7 +56,6 @@ const route = useRoute()
 const router = useRouter()
 const userStore = useUserStore()
 
-/** 退出登录并回到学生端首页 */
 async function onLogout() {
   await userStore.logout()
   showToast('已退出登录')
@@ -74,7 +66,6 @@ async function onLogout() {
 <style scoped>
 .admin-shell { display: flex; min-height: 100vh; background: var(--admin-bg); }
 
-/* === 侧边栏 === */
 .sidebar {
   width: var(--admin-sidebar-w);
   flex: 0 0 var(--admin-sidebar-w);
@@ -142,7 +133,6 @@ async function onLogout() {
 .back-link svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .back-link:hover { color: var(--admin-ink); }
 
-/* === 顶部用户信息区 === */
 .admin-main {
   flex: 1;
   padding: var(--admin-page-pad-top) var(--admin-page-pad-x) 64px;

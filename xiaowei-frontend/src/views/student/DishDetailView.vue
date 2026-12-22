@@ -11,7 +11,6 @@
         <b>{{ dish.name }}</b>
       </div>
 
-      <!-- 菜品主体：左图右信息 -->
       <div class="dish-layout">
         <div class="dish-photo"><img :src="assetUrl(dish.image)" :alt="dish.name"></div>
         <div class="dish-detail">
@@ -32,7 +31,6 @@
         </div>
       </div>
 
-      <!-- 写点评表单（弹层） -->
       <div v-if="showForm" class="modal-mask" @click.self="showForm = false">
         <div class="modal card">
           <div class="modal-head"><h3>写下你的评价</h3><button class="btn-ghost" @click="showForm = false">✕</button></div>
@@ -54,7 +52,6 @@
         </div>
       </div>
 
-      <!-- 点评列表 -->
       <div class="reviews">
         <div class="section-head"><h3>大家怎么说</h3><small>共 {{ dish.reviewCount }} 条真实点评</small></div>
         <div v-if="dish.reviews.length === 0" class="empty-state">还没有人点评，来抢第一条吧</div>
@@ -77,12 +74,7 @@
 </template>
 
 <script setup>
-/**
- * P3 菜品详情 + 点评（核心页）：
- * - 菜品大图 + 信息 + 点评列表 + 档口管理员回复展示
- * - 未登录点击写点评 → 提示并跳转登录页
- * - 仅点评作者本人可见「删除」按钮（与后端权限底线一致）
- */
+
 import { ref, reactive, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import StudentLayout from '../../components/StudentLayout.vue'
@@ -182,7 +174,6 @@ watch(() => route.params.id, load, { immediate: true })
 .reply { margin-top: 14px; background: rgba(232,212,184,0.16); border-radius: 12px; padding: 12px 16px; font-size: 13px; color: var(--color-ink-70); line-height: 1.7; }
 .reply b { color: var(--color-ink); font-weight: 500; }
 
-/* 弹层 */
 .modal-mask { position: fixed; inset: 0; background: rgba(61,74,92,0.28); display: flex; align-items: center; justify-content: center; z-index: 500; padding: 20px; }
 .modal { width: 100%; max-width: 480px; padding: 28px; }
 .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }

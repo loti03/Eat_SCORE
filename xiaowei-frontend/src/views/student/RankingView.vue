@@ -18,7 +18,6 @@
         </router-link>
       </div>
 
-      <!-- 可视化数据卡片区（CSS 自绘，数据来自后端聚合接口） -->
       <div v-if="dashboard" class="viz-section">
         <div class="section-head"><h3>数据一览</h3><small>来自平台真实点评统计</small></div>
         <div class="viz-grid">
@@ -48,11 +47,7 @@
 </template>
 
 <script setup>
-/**
- * P6 人气榜 + 可视化：
- * - 排行榜列表按 hotValue 降序，热度条用低饱和藕粉→鼠尾草绿渐变
- * - 评分分布与点评趋势来自 /api/analytics/dashboard 后端聚合接口，前端只做展示
- */
+
 import { ref, computed, onMounted } from 'vue'
 import StudentLayout from '../../components/StudentLayout.vue'
 import { apiGetHotStalls, apiGetDashboard } from '../../api'

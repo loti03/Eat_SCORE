@@ -9,7 +9,6 @@
         <router-link to="/">首页</router-link> &nbsp;/&nbsp; <b>{{ stall.name }}</b>
       </div>
 
-      <!-- 封面大图 -->
       <div class="stall-hero">
         <img :src="assetUrl(stall.coverImage)" :alt="stall.name">
         <div class="stall-hero-overlay">
@@ -23,7 +22,6 @@
         </div>
       </div>
 
-      <!-- 档口信息卡 -->
       <div class="info-card card">
         <p>{{ stall.description }}</p>
         <div class="info-meta">
@@ -33,7 +31,6 @@
         </div>
       </div>
 
-      <!-- 菜品列表 -->
       <div class="section-head" style="margin-top: 40px;">
         <h3>全部菜品</h3>
         <div class="dish-search">
@@ -60,11 +57,7 @@
 </template>
 
 <script setup>
-/**
- * P2 档口详情：
- * - 顶部封面大图叠档口名与评分，下方信息卡与菜品列表
- * - 菜品列表支持按名称搜索（F03），点击进入菜品详情 P3
- */
+
 import { ref, computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import StudentLayout from '../../components/StudentLayout.vue'

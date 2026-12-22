@@ -1,7 +1,7 @@
 <template>
   <AdminLayout>
     <div class="admin-view">
-      <!-- 统一页面标题区 -->
+
       <div class="admin-page-head">
         <div>
           <h2>档口维护</h2>
@@ -46,7 +46,6 @@
         </table>
       </div>
 
-      <!-- 新增 / 编辑弹窗：Teleport 到 body，保证遮罩全屏、弹窗屏幕正中 -->
       <Teleport to="body">
       <transition name="modal-pop">
         <div v-if="showModal" class="admin-modal-mask" @click.self="showModal = false">
@@ -80,12 +79,7 @@
 </template>
 
 <script setup>
-/**
- * A2 档口维护（UI 精修版）：
- * - 超管可见全部档口，档口管理员只看自家（前端过滤 + 后端真校验，逻辑未改动）
- * - 支持发布新档口（自动成为其管理员）与编辑自家档口信息
- * - 统一引用 admin-* 基础组件类与 --admin-* Token
- */
+
 import { ref, computed, onMounted } from 'vue'
 import AdminLayout from '../../components/AdminLayout.vue'
 import { apiGetStalls, apiGetUsers, apiCreateStall, apiUpdateStall } from '../../api'

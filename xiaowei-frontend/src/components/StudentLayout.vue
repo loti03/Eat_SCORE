@@ -1,6 +1,6 @@
 <template>
   <div class="student-shell">
-    <!-- 顶部导航：宽屏显示完整菜单，移动端显示精简品牌栏 -->
+
     <header class="site-nav">
       <router-link to="/" class="logo">校<span class="dot">·</span>味</router-link>
 
@@ -27,12 +27,10 @@
       </template>
     </header>
 
-    <!-- 页面内容 -->
     <main class="page-body">
       <slot />
     </main>
 
-    <!-- 移动端底部固定 TabBar（首页 / 榜单 / 点评 / 我的） -->
     <nav class="tabbar">
       <router-link to="/" class="tab" :class="{ active: route.path === '/' }">
         <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
@@ -55,12 +53,7 @@
 </template>
 
 <script setup>
-/**
- * 学生端全局框架：
- * - 宽屏：复刻效果图顶部导航（Logo + 菜单 + 搜索 + 登录注册）
- * - 移动端（<768px）：顶部精简品牌栏 + 底部固定 TabBar，满足 375px 手机竖屏适配硬要求
- * - 按登录角色显示「管理后台」入口（普通学生看不到）
- */
+
 import { useRoute, useRouter } from 'vue-router'
 import { useUserStore } from '../store/user'
 import { showToast } from '../utils/toast'
@@ -105,7 +98,7 @@ async function onLogout() {
 }
 .nav-search svg { width: 15px; height: 15px; stroke: var(--color-ink-35); fill: none; stroke-width: 1.8; }
 .nav-search span { font-size: 13px; color: var(--color-ink-35); }
-/* 顶部导航右侧按钮统一高度与字号，保证「登录」「注册」文字水平对齐 */
+
 .site-nav .btn-ghost { height: 36px; font-size: 14px; }
 .nav-register { height: 36px; padding: 0 20px; font-size: 14px; }
 .user-chip { font-size: 13px; color: var(--color-ink); padding: 6px 12px; background: rgba(168,197,184,0.18); border-radius: 999px; white-space: nowrap; }
@@ -114,7 +107,6 @@ async function onLogout() {
 .page-body { min-height: calc(100vh - 72px); }
 .tabbar { display: none; }
 
-/* === 移动端适配（主目标 375px）=== */
 @media (max-width: 767px) {
   .site-nav {
     height: 56px;

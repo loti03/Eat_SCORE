@@ -1,7 +1,7 @@
 <template>
   <AdminLayout>
     <div class="admin-view">
-      <!-- 统一页面标题区 -->
+
       <div class="admin-page-head">
         <div>
           <h2>指定档口管理员</h2>
@@ -43,12 +43,7 @@
 </template>
 
 <script setup>
-/**
- * A4 指定档口管理员（F07 · UI 精修版）：
- * - 仅超级管理员可见（路由守卫 + 后端双重校验，逻辑未改动）
- * - 从 STUDENT / STALL_ADMIN 账号中选择，调用 PUT /api/stalls/{id}/admin 更换
- * - 统一引用 admin-* 基础组件类与 --admin-* Token
- */
+
 import { ref, computed, onMounted } from 'vue'
 import AdminLayout from '../../components/AdminLayout.vue'
 import { apiGetStalls, apiGetUsers, apiAssignStallAdmin } from '../../api'

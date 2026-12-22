@@ -20,10 +20,7 @@
 </template>
 
 <script setup>
-/**
- * 档口卡片：严格复刻效果图「全部档口」卡片结构（图片 4:5 衬底 + 名称 + 楼层 chip + 星级 + 人气 + 简介）。
- * props: stall - 后端 StallVO（含 coverImage、avgRating、reviewCount、hotValue、location、description）
- */
+
 import RatingStars from './RatingStars.vue'
 import { assetUrl, ratingText, hotText } from '../utils/format'
 

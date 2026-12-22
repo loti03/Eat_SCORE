@@ -1,6 +1,6 @@
 <template>
   <StudentLayout>
-    <!-- Hero：复刻效果图品牌标语与搜索框 -->
+
     <section class="hero">
       <h2>今天吃什么，一目了然</h2>
       <p>哪个窗口好吃、几点去不用排队，校园食堂助手帮你决定。</p>
@@ -16,7 +16,7 @@
     </section>
 
     <div class="container">
-      <!-- 今日推荐横幅：按实时人气第一名 -->
+
       <div v-if="feature && !keyword" class="section-head">
         <h3>今日推荐</h3>
         <small>按实时人气排序 &nbsp;›</small>
@@ -31,7 +31,6 @@
         </div>
       </router-link>
 
-      <!-- 全部档口 + 楼层筛选 -->
       <div class="section-head">
         <h3>{{ keyword ? `搜索「${keyword}」` : '全部档口' }}</h3>
         <small>共 {{ filteredStalls.length }} 家在营</small>
@@ -54,12 +53,7 @@
 </template>
 
 <script setup>
-/**
- * P1 首页 / 档口列表：
- * - 复刻效果图 Hero + 今日推荐横幅 + 楼层筛选 + 档口卡片网格
- * - 支持关键词搜索（档口名/简介）与楼层筛选，按后端返回的人气值排序
- * - 手机端自动切换为单列「左图右信息」卡片布局
- */
+
 import { ref, computed, onMounted, watch, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
 import StudentLayout from '../../components/StudentLayout.vue'

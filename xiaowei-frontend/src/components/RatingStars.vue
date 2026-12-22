@@ -13,13 +13,7 @@
 </template>
 
 <script setup>
-/**
- * 自写 CSS 星级组件（不用第三方库）：
- * - readonly 时仅展示，按 modelValue 四舍五入点亮实心星
- * - 非 readonly 时支持鼠标悬停预览与点击评分（1~5 星）
- * props: modelValue(当前分数), readonly(是否只读), size(星号字号)
- * emits: update:modelValue
- */
+
 import { computed, ref } from 'vue'
 
 const props = defineProps({
@@ -30,7 +24,6 @@ const props = defineProps({
 const emit = defineEmits(['update:modelValue'])
 const hoverValue = ref(0)
 
-// 悬停时优先显示预览值，否则显示实际评分（四舍五入到整星）
 const displayValue = computed(() =>
   hoverValue.value || Math.round(props.modelValue || 0)
 )
