@@ -46,7 +46,8 @@
         </table>
       </div>
 
-      <!-- 新增 / 编辑弹窗 -->
+      <!-- 新增 / 编辑弹窗：Teleport 到 body，保证遮罩全屏、弹窗屏幕正中 -->
+      <Teleport to="body">
       <transition name="modal-pop">
         <div v-if="showModal" class="admin-modal-mask" @click.self="showModal = false">
           <div class="admin-modal">
@@ -73,6 +74,7 @@
           </div>
         </div>
       </transition>
+      </Teleport>
     </div>
   </AdminLayout>
 </template>

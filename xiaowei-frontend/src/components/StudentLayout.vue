@@ -105,6 +105,8 @@ async function onLogout() {
 }
 .nav-search svg { width: 15px; height: 15px; stroke: var(--color-ink-35); fill: none; stroke-width: 1.8; }
 .nav-search span { font-size: 13px; color: var(--color-ink-35); }
+/* 顶部导航右侧按钮统一高度与字号，保证「登录」「注册」文字水平对齐 */
+.site-nav .btn-ghost { height: 36px; font-size: 14px; }
 .nav-register { height: 36px; padding: 0 20px; font-size: 14px; }
 .user-chip { font-size: 13px; color: var(--color-ink); padding: 6px 12px; background: rgba(168,197,184,0.18); border-radius: 999px; white-space: nowrap; }
 .admin-entry { font-size: 13px; }
@@ -122,7 +124,7 @@ async function onLogout() {
   }
   .menu, .nav-search, .admin-entry { display: none; }
   .logo { font-size: 20px; }
-  .site-nav .btn-ghost { padding: 0 8px; font-size: 13px; }
+  .site-nav .btn-ghost { height: 32px; padding: 0 8px; font-size: 13px; }
   .nav-register { height: 32px; padding: 0 14px; font-size: 13px; }
   .user-chip { font-size: 12px; padding: 5px 10px; }
   .page-body { min-height: calc(100vh - 56px - 64px); }

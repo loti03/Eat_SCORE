@@ -49,6 +49,9 @@ button { cursor: pointer; }
   border-radius: var(--radius-btn);
   font-size: 14px;
   font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: color 300ms ease-out;
 }
 .btn-ghost:hover { color: var(--color-ink); }
@@ -387,11 +390,12 @@ textarea.admin-input { height: auto; min-height: 84px; padding: 10px 14px; resiz
 .admin-modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
 
 /* === 轻量过渡动画（页面切换 / 弹窗）=== */
-/* 管理页入场：组件挂载时播放一次，轻量不喧宾夺主 */
+/* 管理页入场：仅做纯透明度淡入，保留 fill-mode 不留 transform，
+   避免给 position:fixed 的弹窗遮罩创建包含块（否则遮罩只覆盖内容盒而非全屏） */
 .admin-view { animation: adminViewIn 260ms ease-out both; }
 @keyframes adminViewIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 .modal-pop-enter-active, .modal-pop-leave-active { transition: opacity 200ms ease, transform 200ms ease; }
 .modal-pop-enter-from, .modal-pop-leave-to { opacity: 0; }
